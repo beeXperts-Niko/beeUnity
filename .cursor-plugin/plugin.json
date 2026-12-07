@@ -1,8 +1,8 @@
 {
   "name": "beeunity",
   "displayName": "beeUnity",
-  "version": "0.1.1",
-  "description": "Connect beeUnity fulfillment and commerce over OAuth: orders, stock, shipping, and sync via your REST API scopes.",
+  "version": "0.2.0",
+  "description": "beeUnity fulfillment and commerce via OAuth — Live by default; Beta and Dev when you have channel access.",
   "author": {
     "name": "beeUnity UG",
     "email": "account@beeunity.cloud",
