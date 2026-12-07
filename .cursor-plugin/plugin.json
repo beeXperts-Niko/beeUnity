@@ -9,7 +9,7 @@
     "url": "https://beeunity.cloud"
   },
   "homepage": "https://beeunity.cloud",
-  "repository": "https://github.com/beeXperts-Niko/beeunity-mcp",
+  "repository": "https://github.com/beeXperts-Niko/beeUnity",
   "license": "MIT",
   "keywords": ["beeunity", "mcp", "fulfillment", "wms", "shipping", "oauth", "grok", "cursor"],
   "logo": "assets/logo.png",
