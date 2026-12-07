@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "beeunity": {
+      "url": "https://dev.beeunity.cloud/api/mcp/rest"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "beeunity",
+  "displayName": "beeUnity",
+  "version": "0.1.0",
+  "description": "Connect beeUnity fulfillment and commerce over OAuth: orders, stock, shipping, and sync via your REST API scopes.",
+  "author": {
+    "name": "beeUnity UG",
+    "email": "account@beeunity.cloud",
+    "url": "https://beeunity.cloud"
+  },
+  "homepage": "https://beeunity.cloud",
+  "repository": "https://github.com/beeXperts-Niko/beeunity-mcp-plugin",
+  "license": "MIT",
+  "keywords": ["beeunity", "mcp", "fulfillment", "wms", "shipping", "oauth", "grok", "cursor"],
+  "logo": "assets/logo.png",
+  "mcpServers": "mcp.json"
+}
