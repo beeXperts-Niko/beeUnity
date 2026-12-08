@@ -35,7 +35,7 @@
           "Check commerce connection health"
         ],
         "websiteURL": "https://beeunity.cloud",
-        "supportURL": "mailto:hi@beeunity.cloud",
+        "supportURL": "https://beeunity.cloud/help",
         "privacyPolicyURL": "https://beeunity.cloud/datenschutz.php",
         "termsOfServiceURL": "https://beeunity.cloud/agb.php",
         "defaultPrompt": [
