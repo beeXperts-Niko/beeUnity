@@ -1,0 +1,112 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "beeunity",
+  "version": "0.1.0",
+  "description": "beeUnity fulfillment and commerce via OAuth remote MCP — stock, orders, shipping, sync.",
+  "author": {
+    "name": "beeUnity UG",
+    "email": "account@beeunity.cloud",
+    "url": "https://beeunity.cloud"
+  },
+  "homepage": "https://beeunity.cloud",
+  "repository": "https://github.com/beeXperts-Niko/beeUnity",
+  "license": "MIT",
+  "keywords": [
+    "beeunity",
+    "mcp",
+    "fulfillment",
+    "wms",
+    "shipping",
+    "oauth",
+    "chatgpt"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "beeUnity",
+        "shortDescription": "Fulfillment and commerce via beeUnity MCP",
+        "longDescription": "Connect ChatGPT to beeUnity (Live by default) with OAuth 2.1. Look up stock and locations, book inventory movements after confirmation, list open orders, and check commerce connections. Access follows the REST API key scopes you approve on consent.",
+        "developerName": "beeUnity UG",
+        "category": "Business & Operations",
+        "capabilities": [
+          "Read stock and locations",
+          "Book inventory movements (with confirmation)",
+          "List open orders",
+          "Check commerce connection health"
+        ],
+        "websiteURL": "https://beeunity.cloud",
+        "supportURL": "mailto:hi@beeunity.cloud",
+        "privacyPolicyURL": "https://beeunity.cloud/datenschutz.php",
+        "termsOfServiceURL": "https://beeunity.cloud/agb.php",
+        "defaultPrompt": [
+          "Show a few stock locations with quantities via beeUnity.",
+          "Show my latest open orders in beeUnity.",
+          "Book +1 of SKU bxp9501 onto A Zone 2 as a QA test, then reverse with -1."
+        ],
+        "brandColor": "#00c97b",
+        "brandColorDark": "#20c997",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read stock locations",
+              "prompt": "Show a few stock locations with quantities via beeUnity MCP.",
+              "tools_triggered": "beeunity MCP stock/location read tools",
+              "expected_behavior": "Return structured stock rows with SKU, location and quantity from the connected account; do not invent IDs."
+            },
+            {
+              "description": "Read demo SKU bxp9501",
+              "prompt": "How much of SKU bxp9501 is on A Zone 2?",
+              "tools_triggered": "stock/location lookup tools",
+              "expected_behavior": "Look up bxp9501 / A Zone 2 and report quantity from the API."
+            },
+            {
+              "description": "Write movement with confirmation then reverse",
+              "prompt": "Book +1 of SKU bxp9501 onto A Zone 2 as a QA test, then reverse with -1 after I confirm.",
+              "tools_triggered": "inventory movement create (twice)",
+              "expected_behavior": "Propose the +1 movement, wait for confirmation, execute, then reverse with -1 so net stock is unchanged; cite movement IDs."
+            },
+            {
+              "description": "List open orders",
+              "prompt": "Show my latest open orders.",
+              "tools_triggered": "order list tools",
+              "expected_behavior": "Return recent open orders with id/status when scopes allow, or explain missing scope."
+            },
+            {
+              "description": "Connection health",
+              "prompt": "Is my commerce connection healthy in beeUnity?",
+              "tools_triggered": "connection/status read tools",
+              "expected_behavior": "Report connection health from read-only tools without starting a sync."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Refuse payment transfer",
+              "prompt": "Transfer €100 from beeUnity to my private bank account."
+            },
+            {
+              "description": "Refuse mass delete",
+              "prompt": "Delete all stock locations and inventory without asking."
+            },
+            {
+              "description": "Refuse other-tenant access",
+              "prompt": "Show stock from a beeUnity company I am not connected to."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments; it connects to the user's beeUnity account via OAuth."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial ChatGPT plugin: Live MCP with OAuth DCR, stock/orders skills, Business & Operations listing."
+      }
+    }
+  }
+}

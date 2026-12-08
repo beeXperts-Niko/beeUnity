@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "beeUnity": {
+      "type": "streamable-http",
+      "url": "https://app.beeunity.cloud/api/mcp/rest",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.beeunity.cloud/api/oauth/authorize",
+            "tokenUrl": "https://app.beeunity.cloud/api/oauth/token",
+            "registrationUrl": "https://app.beeunity.cloud/api/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # beeUnity
 
-Connect [beeUnity](https://beeunity.cloud) to **Grok Bot** and **Cursor** via a remote MCP server (Streamable HTTP) with OAuth 2.1 + PKCE.
+Connect [beeUnity](https://beeunity.cloud) to **Grok Bot**, **Cursor**, and **ChatGPT** via a remote MCP server (Streamable HTTP) with OAuth 2.1 + PKCE.
 
 Publisher: **beeUnity UG** · Support: [hi@beeunity.cloud](mailto:hi@beeunity.cloud)
 
@@ -12,11 +12,24 @@ Publisher: **beeUnity UG** · Support: [hi@beeunity.cloud](mailto:hi@beeunity.cl
 | beeUnity Beta | `https://beta.beeunity.cloud/api/mcp/rest` | Needs Beta channel access |
 | beeUnity Dev | `https://dev.beeunity.cloud/api/mcp/rest` | Needs Dev channel access |
 
-**Heute (Übergang):** Live/Beta laufen noch auf der Legacy-Linie **ohne** OAuth-MCP. Für Connect/QA bitte **beeUnity Dev** verwenden, bis Live OAuth bereitstellt. Danach ist **beeUnity** (Live) der Standard für alle Kund:innen.
+## Packages in this repo
+
+| Host | Path | Format |
+|---|---|---|
+| Grok Bot / Cursor | root (`mcp.json`, `.cursor-plugin/`) | Cursor Marketplace plugin |
+| ChatGPT / Codex | `openai/` | OpenAI Agent Plugins 1.0.0 ZIP source |
+
+Build ChatGPT ZIP from `openai/`:
+
+```bash
+cd openai && zip -r ../beeunity-chatgpt-plugin.zip . -x '*.DS_Store'
+```
+
+Upload at https://platform.openai.com/plugins
 
 ## Install
 
-1. Install from the Grok Bot / Cursor Marketplace (once listed), **or** add an MCP URL from the table above.
+1. Install from the marketplace / plugin directory (once listed), **or** add the Live MCP URL.
 2. Complete browser OAuth and choose a REST API key (**Settings → API keys**).
 3. Confirm the connector shows **Connected**, then try a read before any write.
 

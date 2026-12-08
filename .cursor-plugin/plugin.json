@@ -2,7 +2,7 @@
   "name": "beeunity",
   "displayName": "beeUnity",
   "version": "0.2.0",
-  "description": "beeUnity fulfillment and commerce via OAuth — Live by default; Beta and Dev when you have channel access.",
+  "description": "beeUnity fulfillment and commerce via OAuth \u2014 Live by default; Grok, Cursor, and ChatGPT.",
   "author": {
     "name": "beeUnity UG",
     "email": "account@beeunity.cloud",
@@ -11,7 +11,17 @@
   "homepage": "https://beeunity.cloud",
   "repository": "https://github.com/beeXperts-Niko/beeUnity",
   "license": "MIT",
-  "keywords": ["beeunity", "mcp", "fulfillment", "wms", "shipping", "oauth", "grok", "cursor"],
+  "keywords": [
+    "beeunity",
+    "mcp",
+    "fulfillment",
+    "wms",
+    "shipping",
+    "oauth",
+    "grok",
+    "cursor",
+    "chatgpt"
+  ],
   "logo": "assets/logo.png",
   "mcpServers": "mcp.json"
 }
